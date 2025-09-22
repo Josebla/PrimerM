@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bg-music" src="music/music.mp3"></audio>
+    
+
+    
+    <!-- Corazones animados -->
+    <div class="hearts-container"></div>
+
+    <!-- Lightbox -->
+    <div class="ful-img" id="fulImgBox">
+        <img src="imgs/1.jpg" id="fulImg" alt="">
+        <span onclick="closeImg()">X</span>
+    </div>
+
+    <h1><span>Feliz Primer Mes, Cielo</span></h1>
+
+    <!-- GALERÍA -->
+    <div class="img-gallery">
+        <div>
+            <h3 class="subtitulo">Totalmente Cautivado ✨</h3>
+            <img src="imgs/1.jpeg" onclick="openFulImg(this.src)" alt="">
+        </div>
+        <div>
+            <h3 class="subtitulo">El graduado mas feliz, al estar a tu lado 💜</h3>
+            <img src="imgs/2.jpeg" onclick="openFulImg(this.src)" alt="">
+        </div>
+        <div>
+            <h3 class="subtitulo">Las risas que mas disfruto son contigo 🌸</h3>
+            <img src="imgs/3.jpeg" onclick="openFulImg(this.src)" alt="">
+        </div>
+        <div>
+            <h3 class="subtitulo">La flor mas hermosa, esos ojitos 💕</h3>
+            <img src="imgs/4.jpeg" onclick="openFulImg(this.src)" alt="">
+        </div>
+        <div>
+            <h3 class="subtitulo">Cualquier salida se siente increible contigo 😍</h3>
+            <img src="imgs/5.jpeg" onclick="openFulImg(this.src)" alt="">
+        </div>
+        <div>
+            <h3 class="subtitulo">Como siempre anhelare estar ☀️</h3>
+            <img src="imgs/6.jpeg" onclick="openFulImg(this.src)" alt="">
+        </div>
+        <div>
+            <h3 class="subtitulo">Mi tesoro siempre sera ver esa carita 🎁</h3>
+            <img src="imgs/7.jpeg" onclick="openFulImg(this.src)" alt="">
+        </div>
+        <div>
+            <h3 class="subtitulo">Yo todo friki y bobo, tu tan hermosa e increible 💖</h3>
+            <img src="imgs/8.jpeg" onclick="openFulImg(this.src)" alt="">
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-gallery">
+        <img src="imgs/9.jpg" alt="icono 1">
+        <img src="imgs/10.jpg" alt="icono 2">
+        <img src="imgs/11.png" alt="icono 3">
+      </div>
+      <p class="footer-text">Con todo mi amor — tu "Manchild" 💜</p>
+    </footer>
+
+    <!-- Música -->
+    <audio id="bg-music" src="music.mp3" loop></audio>
+    <button id="musicToggle" aria-label="Play/Pause music">♪</button>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+
+    <!-- Script corazones animados -->
+    <script>
+      const heartsContainer = document.querySelector('.hearts-container');
+      function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '💜';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        heartsContainer.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 6000);
+      }
+      setInterval(createHeart, 800);
+    </script>
+
+    <!-- Script música -->
+    <!-- Script música -->
+<script>
+    (function(){
+      const audio = document.getElementById('bg-music');
+      const btn = document.getElementById('musicToggle');
+      let playing = false;
+  
+      // Cambiar el ícono del botón
+      function updateButton() {
+        btn.textContent = playing ? "⏸" : "♪";
+      }
+  
+      // Reproducir o pausar con el botón
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        if (!playing) {
+          audio.play().then(() => {
+            playing = true;
+            updateButton();
+          }).catch(err => console.log("Error:", err));
+        } else {
+          audio.pause();
+          playing = false;
+          updateButton();
+        }
+      });
+  
+      // Primer clic en la página inicia la música automáticamente
+      function startMusic() {
+        if (!playing) {
+          audio.play().then(() => {
+            playing = true;
+            updateButton();
+          }).catch(err => console.log("Error:", err));
+        }
+        document.removeEventListener('click', startMusic);
+      }
+  
+      document.addEventListener('click', startMusic);
+  
+      // Estado inicial del botón
+      updateButton();
+    })();
+  </script>
+  
+</body>
+</html>

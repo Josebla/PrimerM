@@ -1,0 +1,202 @@
+/* Reset */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+/* Título con borde degradado */
+h1 {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #8932c7;
+    margin: 20px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+}
+    @media (max-width: 600px) {
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
+
+/* Fondo degradado */
+body {
+    background: linear-gradient(135deg, #F3E8FF, #E6E6FA, #C8A2C8);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Galería */
+.img-gallery {
+    width: 90%;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px; /* separación entre imágenes */
+}
+.img-gallery > div {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.img-gallery img {
+    width: 100%;
+    height: auto; /* mantiene proporción */
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.5s, box-shadow 0.5s;
+  }
+  
+  .img-gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  }
+  
+
+.img-gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+/* Subtítulos */
+.subtitulo {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #4b0082; /* un lila más oscuro que contraste */
+  }
+  
+  @media (max-width: 600px) {
+    .subtitulo {
+      font-size: 1rem; /* subtítulos más pequeños en móvil */
+    }
+  }
+  
+
+/* Lightbox */
+.ful-img {
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.9);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.ful-img.show {
+    display: flex;
+    opacity: 1;
+}
+.ful-img img {
+    width: 90%;
+    max-width: 600px;
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+}
+.ful-img span {
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    font-size: 30px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    background: #f8e6ff; /* un lila pastel suave */
+    text-align: center;
+    border-top: 2px solid #8932c7;
+  }
+  
+  .footer-gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .footer-gallery img {
+    width: 50px;
+    height: auto;
+    border-radius: 50%;
+  }
+  
+  .footer-text {
+    margin-top: 15px;
+    font-size: 1rem;
+    color: #4b0082;
+  }
+  
+
+/* Botón música */
+#musicToggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #8932c7;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    transition: background 0.3s;
+  }
+  
+  #musicToggle:hover {
+    background: #a855f7;
+  }
+  
+
+/* Corazones animados */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.heart {
+    position: absolute;
+    top: -20px;
+    font-size: 24px;
+    animation: fall linear forwards;
+    opacity: 0.8;
+}
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media screen and (max-width:400px) {
+    h1 {
+        font-size: 28px;
+    }
+    .img-gallery {
+        width: 92%;
+        gap: 20px;
+    }
+    .footer-gallery img {
+        width: 36px;
+        height: 36px;
+    }
+}
